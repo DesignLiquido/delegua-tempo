@@ -1,14 +1,20 @@
 import {
     agora,
+    ano,
     carimboDeTempoUnix,
     carimboDeTempoUnixMilissegundos,
     carimboDeTempoUnixParaData,
+    dia,
     diaDaSemana,
+    diferencaEmDias,
     dormir,
+    formatarData,
     horas,
+    mes,
     milissegundos,
     minutos,
     monotonicoMilissegundos,
+    nomeDiaDaSemana,
     segundos,
     semanaDoAno,
     textoIso8601ParaData,
@@ -42,6 +48,21 @@ export const DeleguaModuloTempo = {
     horas: {
         tipoRetorno: 'número',
         funcao: horas,
+        argumentos: []
+    },
+    dia: {
+        tipoRetorno: 'número',
+        funcao: dia,
+        argumentos: []
+    },
+    mes: {
+        tipoRetorno: 'número',
+        funcao: mes,
+        argumentos: []
+    },
+    ano: {
+        tipoRetorno: 'número',
+        funcao: ano,
         argumentos: []
     },
     carimboDeTempoUnix: {
@@ -84,6 +105,11 @@ export const DeleguaModuloTempo = {
         funcao: diaDaSemana,
         argumentos: []
     },
+    nomeDiaDaSemana: {
+        tipoRetorno: 'texto',
+        funcao: nomeDiaDaSemana,
+        argumentos: []
+    },
     semanaDoAno: {
         tipoRetorno: 'número',
         funcao: semanaDoAno,
@@ -110,6 +136,34 @@ export const DeleguaModuloTempo = {
             {
                 nome: 'formato',
                 tipo: 'texto'
+            }
+        ]
+    },
+    formatarData: {
+        tipoRetorno: 'texto',
+        funcao: formatarData,
+        argumentos: [
+            {
+                nome: 'data',
+                tipo: 'ObjetoData'
+            },
+            {
+                nome: 'formato',
+                tipo: 'texto'
+            }
+        ]
+    },
+    diferencaEmDias: {
+        tipoRetorno: 'número',
+        funcao: diferencaEmDias,
+        argumentos: [
+            {
+                nome: 'data1',
+                tipo: 'ObjetoData'
+            },
+            {
+                nome: 'data2',
+                tipo: 'ObjetoData'
             }
         ]
     },

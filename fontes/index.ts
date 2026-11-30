@@ -57,6 +57,27 @@ export function horas(): number {
 }
 
 /**
+ * Retorna o dia do mês atual (1-31).
+ */
+export function dia(): number {
+  return agora().dia;
+}
+
+/**
+ * Retorna o mês atual (1-12).
+ */
+export function mes(): number {
+  return agora().mes;
+}
+
+/**
+ * Retorna o ano atual.
+ */
+export function ano(): number {
+  return agora().ano;
+}
+
+/**
  * Retorna o valor do Carimbo de Tempo Unix (Unix Timestamp).
  * É o valor em segundos desde dia 1º de janeiro de 1970
  * @returns Um valor inteiro com o número de segundos desde 01/01/1970 até hoje.
@@ -117,6 +138,14 @@ export function diaDaSemana(): number {
   return dayjs.default().day();
 }
 
+/**
+ * Retorna o nome do dia da semana atual, em português.
+ * @returns {string} O nome do dia da semana (domingo, segunda-feira, etc.).
+ */
+export function nomeDiaDaSemana(): string {
+  return agora().nomeDiaDaSemana;
+}
+
 export function semanaDoAno(): number {
   return dayjs.default().week();
 }
@@ -151,4 +180,47 @@ export function textoParaData(_: any, dataComoTexto: string, formato: string = "
 
   const data = dayjs.default(dataComoTexto, formatoResolvido);
   return new ObjetoData(data);
+}
+
+/**
+ * Formata uma data conforme o formato especificado.
+ * @param {any} _ O visitante da instrução, normalmente um interpretador.
+ * @param {ObjetoData} data A data a ser formatada.
+ * @param {string} formato O formato desejado (ex: "DD/MM/AAAA", "AAAA-MM-DD").
+ * @returns {string} A data formatada como texto.
+ */
+export function formatarData(_: any, data: ObjetoData, formato: string = "DD/MM/AAAA"): string {
+  if (!(data instanceof ObjetoData)) {
+    throw new TempoErroEmTempoDeExecucao(
+      null, // TODO: this.simbolo,
+      "O primeiro parâmetro de formatarData() deve ser uma data."
+    );
+  }
+
+  if (typeof formato !== "string") {
+    throw new TempoErroEmTempoDeExecucao(
+      null, // TODO: this.simbolo,
+      "O segundo parâmetro de formatarData() deve ser um texto."
+    );
+  }
+
+  return data.formatar(formato);
+}
+
+/**
+ * Calcula quantos dias completos separam duas datas.
+ * @param {any} _ O visitante da instrução, normalmente um interpretador.
+ * @param {ObjetoData} data1 A primeira data.
+ * @param {ObjetoData} data2 A segunda data.
+ * @returns {number} A diferença em dias, sempre positiva.
+ */
+export function diferencaEmDias(_: any, data1: ObjetoData, data2: ObjetoData): number {
+  if (!(data1 instanceof ObjetoData) || !(data2 instanceof ObjetoData)) {
+    throw new TempoErroEmTempoDeExecucao(
+      null, // TODO: this.simbolo,
+      "Ambos os parâmetros de diferencaEmDias() devem ser datas."
+    );
+  }
+
+  return data1.diferencaEmDias(data2);
 }
