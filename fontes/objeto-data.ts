@@ -63,6 +63,13 @@ export class ObjetoData {
         return this.estruturaInterna.day();
     }
 
+    /**
+     * O nome do dia da semana, em português.
+     */
+    get nomeDiaDaSemana(): string {
+        return this.estruturaInterna.locale('pt').format('dddd');
+    }
+
     get semanaDoAno(): number {
         return this.estruturaInterna.week();
     }
@@ -183,6 +190,27 @@ export class ObjetoData {
     subtrairMilissegundos(milissegundos: number): ObjetoData {
         const novaData = this.estruturaInterna.subtract(milissegundos, 'millisecond');
         return new ObjetoData(novaData);
+    }
+
+    /**
+     * Formata a data.
+     * @param {string} formato O formato desejado, em que `DD` é o dia, `MM` é o mês, e
+     *                         `AAAA` ou `AA` é o ano. O restante do texto é mantido como está.
+     * @returns {string} A data formatada.
+     */
+    formatar(formato: string = 'DD/MM/AAAA'): string {
+        return formato.replace(/AAAA|YYYY|AA|YY|MM|DD/g, (trecho) =>
+            this.estruturaInterna.format(trecho.replace(/A/g, 'Y'))
+        );
+    }
+
+    /**
+     * Calcula quantos dias completos separam esta data de outra.
+     * @param {ObjetoData} outraData A outra data.
+     * @returns {number} A diferença em dias, sempre positiva.
+     */
+    diferencaEmDias(outraData: ObjetoData): number {
+        return Math.abs(this.estruturaInterna.diff(outraData.estruturaInterna, 'day'));
     }
 
     paraTexto(): string {

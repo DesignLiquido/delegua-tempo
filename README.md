@@ -37,8 +37,24 @@ escreva(agora.minuto) // Escreve o minuto na saída padrão
 escreva(agora.segundo) // Escreve o segundo na saída padrão
 escreva(agora.milissegundo) // Escreve o milissegundo na saída padrão
 escreva(agora.diaDaSemana) // Escreve o dia da semana na saída padrão
+escreva(agora.nomeDiaDaSemana) // Escreve o nome do dia da semana na saída padrão
 escreva(agora.semanaDoAno) // Escreve a semana do ano na saída padrão
 ```
+
+### Formatando e comparando datas
+
+```js
+var tempo = importar('tempo')
+
+var inicio = tempo.textoParaData('01/01/2024')
+var fim = tempo.textoParaData('11/01/2024')
+
+escreva(tempo.formatarData(fim, 'AAAA-MM-DD'))  // 2024-01-11
+escreva(tempo.diferencaEmDias(inicio, fim))     // 10
+escreva(tempo.dia(), tempo.mes(), tempo.ano())  // Dia, mês e ano atuais
+escreva(tempo.nomeDiaDaSemana())                // domingo, segunda-feira, etc.
+```
+
 ### Medindo intervalos e esperando
 
 ```js
