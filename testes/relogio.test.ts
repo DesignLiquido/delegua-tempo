@@ -37,11 +37,11 @@ describe('Função dormir()', () => {
 
 describe('Manifesto do módulo', () => {
     test('Declara as novas funções com os tipos Delégua', () => {
-        expect(DeleguaModuloTempo.carimboDeTempoUnixMilissegundos).toMatchObject({ tipoRetorno: 'número', argumentos: [] });
-        expect(DeleguaModuloTempo.monotonicoMilissegundos).toMatchObject({ tipoRetorno: 'número', argumentos: [] });
+        expect(DeleguaModuloTempo.carimboDeTempoUnixMilissegundos).toMatchObject({ tipoRetorno: 'longo', argumentos: [] });
+        expect(DeleguaModuloTempo.monotonicoMilissegundos).toMatchObject({ tipoRetorno: 'longo', argumentos: [] });
         expect(DeleguaModuloTempo.dormir).toMatchObject({
             tipoRetorno: 'vazio',
-            argumentos: [{ nome: 'milissegundos', tipo: 'número' }],
+            argumentos: [{ nome: 'milissegundos', tipo: 'inteiro' }],
         });
     });
 });

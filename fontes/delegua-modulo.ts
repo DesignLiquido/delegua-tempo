@@ -66,17 +66,17 @@ export const DeleguaModuloTempo = {
         argumentos: []
     },
     carimboDeTempoUnix: {
-        tipoRetorno: 'número',
+        tipoRetorno: 'longo',
         funcao: carimboDeTempoUnix,
         argumentos: []
     },
     carimboDeTempoUnixMilissegundos: {
-        tipoRetorno: 'número',
+        tipoRetorno: 'longo',
         funcao: carimboDeTempoUnixMilissegundos,
         argumentos: []
     },
     monotonicoMilissegundos: {
-        tipoRetorno: 'número',
+        tipoRetorno: 'longo',
         funcao: monotonicoMilissegundos,
         argumentos: []
     },
@@ -86,7 +86,7 @@ export const DeleguaModuloTempo = {
         argumentos: [
             {
                 nome: 'milissegundos',
-                tipo: 'número'
+                tipo: 'inteiro'
             }
         ]
     },
@@ -96,7 +96,7 @@ export const DeleguaModuloTempo = {
         argumentos: [
             {
                 nome: 'carimboDeTempoUnix',
-                tipo: 'número'
+                tipo: 'longo'
             }
         ]
     },
